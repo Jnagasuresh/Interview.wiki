@@ -111,3 +111,11 @@ var vipCustomers = customers
         .Where(o => o.OrderDate >= DateTime.Now.AddYears(-1) && o.TotalAmount > 100)
         .Count() > 5);
 ```
+
+Q) Scenario: **You are developing a logging framework for an application that needs to support multiple logging strategies, such as writing logs to a file, sending logs to a remote server, and displaying logs in the console. How would you use delegates to implement this flexible logging system?** <br>
+Answer:
+Delegates can be used to define logging strategies as methods with a common signature, such as **Action<string>** representing a method that accepts a log message as input. I would define a delegate type for this signature and declare a delegate variable to represent the current logging strategy. Then, I would implement different logging methods for each strategy, such as writing logs to a file, sending logs to a remote server, and displaying logs in the console. At runtime, I would assign the appropriate logging method to the delegate variable based on the selected logging strategy. This allows the logging framework to switch between different logging strategies dynamically without modifying the core logic.
+
+Q) You are building a notification system for an application where different components need to subscribe to various events. How would you use delegates to implement this system? <br>
+Answer:
+Delegates can be used to define event handlers for different types of events in the notification system. First, I would define delegate types representing the signature of the event handlers, such as **Action<T>** or **EventHandler<T>**. Then, I would declare events using these delegate types in the classes where events are raised. Components interested in receiving notifications would subscribe to these events by attaching their event handler methods to the corresponding delegates using the += operator. When an event occurs, the associated delegate invokes all subscribed event handler methods, notifying all interested components.
