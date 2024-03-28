@@ -1,0 +1,20 @@
+
+1. **Question: Describe a time when you encountered a major technical issue or obstacle in a project. How did you identify the problem and resolve it?**
+Sample Answer:
+In a previous project, we faced a performance bottleneck in our application due to inefficient database queries. To identify the root cause, I conducted a thorough analysis of the database schema, query execution plans, and performance metrics using tools like SQL Server Profiler and Azure Monitor. After pinpointing the problem areas, I optimized the queries by adding appropriate indexes, rewriting complex joins, and tuning query parameters. This significantly improved application performance and reduced response times.
+
+2. **Question: Imagine you're leading a team that is struggling to meet project deadlines. How would you address this situation and ensure project completion on time?**
+Sample Answer:
+If my team is facing challenges with meeting project deadlines, I would first conduct a retrospective meeting to identify the underlying reasons for the delays. Then, I would work closely with team members to reallocate resources, adjust task priorities, and streamline processes to increase efficiency. Additionally, I would provide additional support and guidance to team members, set clear expectations, and establish regular checkpoints to monitor progress and address any issues promptly. By fostering open communication and collaboration, we can work together to overcome obstacles and deliver the project on time.
+
+3. **Question: You're tasked with implementing a new technology solution for a client, but the requirements are vague and constantly changing. How would you approach this challenge?**
+Sample Answer:
+When faced with evolving requirements and ambiguity, I would adopt an agile approach to development, emphasizing iterative delivery and frequent feedback loops. I would collaborate closely with the client to prioritize requirements, clarify expectations, and gather feedback at each stage of the development process. By breaking down the project into smaller, manageable tasks and adapting to changes as they arise, we can ensure that the solution aligns with the client's evolving needs and delivers value effectively.
+
+4. **Question: Describe a situation where you had to mediate a conflict or disagreement within your team. How did you approach the situation and facilitate resolution?**
+Sample Answer:
+In a previous project, there was a disagreement between two team members regarding the implementation approach for a critical feature. To address the conflict, I scheduled a meeting with both team members to understand their perspectives and concerns. I encouraged open communication and active listening, allowing each team member to express their ideas and viewpoints respectfully. Then, I facilitated a constructive discussion to find common ground and reach a consensus. By focusing on collaboration and compromise, we were able to resolve the conflict amicably and move forward with a unified approach.
+
+5. **Question: You're presented with a technical problem that you've never encountered before. How would you go about solving it?**
+Sample Answer:
+When faced with a new technical problem, I would start by conducting research to understand the underlying concepts and explore potential solutions. I would consult relevant documentation, online resources, and community forums to gain insights and gather information. Additionally, I would reach out to colleagues or subject matter experts for advice and guidance. Once I have a solid understanding of the problem and possible solutions, I would systematically test different approaches, analyze results, and iterate until I find a satisfactory solution. By leveraging my analytical skills, resourcefulness, and willingness to learn, I'm confident in my ability to tackle unfamiliar challenges effectively.
