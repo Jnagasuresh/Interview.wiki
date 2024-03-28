@@ -1,0 +1,113 @@
+Q) **Explain the difference between managed and unmanaged code in .NET.** <br>
+Answer: Managed code is executed by the CLR, which provides services like garbage collection, exception handling, and type safety. Unmanaged code is executed directly by the OS and doesn’t receive these services.
+
+Q) **Describe the garbage collection process in .NET.** <br>
+Answer: Garbage collection in .NET is a process managed by the CLR that automatically releases memory allocated to objects that are no longer in use.
+
+Q) **What is the Global Assembly Cache (GAC) and how does it work?** <br>
+Answer: The GAC is a machine-wide cache where shared .NET assemblies are stored for use by multiple applications. It helps avoid conflicts and provides version management.
+
+Q) **How do you implement thread synchronization in C#?** <br>
+Answer: Thread synchronization in C# can be implemented using various constructs like lock, Monitor, Mutex, Semaphore, and AutoResetEvent or ManualResetEvent.
+
+Q) **What are delegates in C#, and how are they used?** <br>
+Answer: Delegates are type-safe function pointers in C# that allow methods to be passed as parameters. They are used to implement event handling and callback methods.
+
+Q) **Explain the concept of LINQ and its advantages.** <br>
+Answer: LINQ (Language Integrated Query) allows querying of data using a consistent, readable syntax in C#. It provides the advantage of compile-time syntax checking and IntelliSense support in IDEs.
+
+Q)**What is the difference between IEnumerable and IQueryable?** <br>
+Answer: IEnumerable is used for in-memory collection queries, while IQueryable is used for out-of-memory (like databases) queries, allowing for SQL-like query optimization.
+
+Q) **How do you handle exceptions in a multi-threaded environment?** <br>
+Answer: In a multi-threaded environment, exceptions can be handled using try-catch blocks within each thread, or by using a global exception handler like AppDomain.UnhandledException.
+
+Q) **What are extension methods, and how do you use them?** <br>
+Answer: Extension methods allow adding new methods to existing types without modifying the original type. They are static methods called as if they were instance methods on the extended type.
+
+Q) **Can you explain the concept of async/await and its benefits?** <br>
+Answer: Async/await is used to write asynchronous code that appears synchronous. It helps in writing non-blocking code that can improve the responsiveness of applications.
+
+Q) **Discuss the use of attributes in C#.** <br>
+Answer: Attributes provide a powerful method of associating declarative information with code elements in C#. They are used for metadata, such as marking methods with web service capabilities.
+
+Q) **What is reflection, and why is it useful?** 
+Answer: Reflection is the ability of a program to inspect and modify its own structure and behavior at runtime. It’s useful for tasks like browsing and invoking methods dynamically.
+
+Q) **Explain the concept of covariance and contravariance in C#.** <br>
+Answer: Covariance and contravariance enable implicit reference conversion for array types, delegate types, and generic type arguments. Covariance preserves assignment compatibility, while contravariance reverses it.
+
+Q) **What is the yield keyword used for in C#?** <br>
+Answer: The yield keyword is used in iterator blocks to provide a value to the enumerator object or to signal the end of iteration.
+
+Q) **How does the using statement benefit resource management in C#?** <br>
+Answer: The using statement ensures that the object disposes of its resources as soon as the code block is exited, even if an exception occurs.
+
+Q) **What are anonymous types, and how are they used?** <br>
+Answer: Anonymous types allow the creation of objects without defining a class. They are typically used in select queries with LINQ to store result sets.
+
+Q) **Describe the role of the dynamic keyword in C#.** <br>
+Answer: The dynamic keyword allows operations to bypass compile-time type checking and resolve type at runtime. It’s useful when interacting with COM objects, dynamic APIs, or reflection.
+
+Q) **What is the purpose of the checked and unchecked keywords?** <br> 
+Answer: The checked keyword forces arithmetic operations to throw an exception on overflow, while unchecked allows operations to proceed without exception.
+
+Q) **How do you implement dependency injection in C#?** <br>
+Answer: Dependency injection can be implemented using constructor injection, property injection, or method injection. It’s often facilitated by frameworks like ASP.NET Core’s built-in DI container.
+
+Q) **What is the Entity Framework, and how does it work?** <br>
+Answer: Entity Framework is an ORM that enables developers to work with databases using .NET objects. It eliminates the need for most data-access code that developers usually need to write.
+
+Q) **How can you group a list of employees by their department using LINQ and then print out each group?** <br>
+Answer: Use the GroupBy method to group employees and then iterate over each group.
+```
+var employeeGroups = employees.GroupBy(e => e.Department);
+foreach (var group in employeeGroups)
+{
+    Console.WriteLine($"Department: {group.Key}");
+    foreach (var employee in group)
+    {
+        Console.WriteLine($" - {employee.Name}");
+    }
+}
+```
+
+Q)**If you have a list of customers and each customer has a list of orders, how would you use LINQ to select all orders from all customers using a single query?** <br>
+Answer: You can use the SelectMany method to flatten the lists into a single collection of orders.
+```
+var allOrders = customers.SelectMany(c => c.Orders);
+```
+Q) Using LINQ, how would you convert a list of strings to uppercase? <br>
+
+Answer: The Select method can be used to project each string to its uppercase variant.
+
+```
+var upperCaseStrings = strings.Select(s => s.ToUpper());
+```
+
+Q) You have a collection of customer records and need to find all customers who have not placed an order in the last year. Additionally, you want to sort these customers by the date of their last order, oldest first. <br>
+Solution:
+
+```
+var inactiveCustomers = customers
+    .Where(c => c.Orders.All(o => o.OrderDate < DateTime.Now.AddYears(-1)))
+    .OrderBy(c => c.Orders.Max(o => o.OrderDate));
+```
+
+Q) You need to update the status of all pending orders to ‘Cancelled’ if they are more than 30 days old. <br>
+Solution:
+```
+orders
+    .Where(o => o.Status == "Pending" && o.OrderDate < DateTime.Now.AddDays(-30))
+    .ToList()
+    .ForEach(o => o.Status = "Cancelled");
+```
+
+Q) You’re tasked with identifying all customers who have placed more than five orders, each over $100, within the last year <br>
+Solution:
+```
+var vipCustomers = customers
+    .Where(c => c.Orders
+        .Where(o => o.OrderDate >= DateTime.Now.AddYears(-1) && o.TotalAmount > 100)
+        .Count() > 5);
+```
