@@ -119,3 +119,78 @@ Delegates can be used to define logging strategies as methods with a common sign
 Q) You are building a notification system for an application where different components need to subscribe to various events. How would you use delegates to implement this system? <br>
 Answer:
 Delegates can be used to define event handlers for different types of events in the notification system. First, I would define delegate types representing the signature of the event handlers, such as **Action<T>** or **EventHandler<T>**. Then, I would declare events using these delegate types in the classes where events are raised. Components interested in receiving notifications would subscribe to these events by attaching their event handler methods to the corresponding delegates using the += operator. When an event occurs, the associated delegate invokes all subscribed event handler methods, notifying all interested components.
+
+## Async/Await:
+Q) An API needs to enforce a timeout for a third-party service call that’s occasionally slow to respond. How can async/await help implement this timeout? <br>
+Answer:
+```
+public async Task<string> CallServiceWithTimeoutAsync()
+{
+    var serviceCall = CallThirdPartyServiceAsync();
+    var timeout = Task.Delay(TimeSpan.FromSeconds(10));
+
+    var completedTask = await Task.WhenAny(serviceCall, timeout);
+    if (completedTask == serviceCall)
+    {
+        return await serviceCall;
+    }
+    else
+    {
+        throw new TimeoutException("The service call timed out.");
+    }
+}
+```
+async/await combined with Task.WhenAny allows you to await multiple tasks and proceed with whichever completes first, enabling the implementation of a timeout.
+
+Q) **An application needs to query a database and then perform some CPU-bound work on the results. How can async/await be utilized effectively in this scenario? **<br>
+
+Answer:
+```
+public async Task<List<ProcessedData>> QueryAndProcessDataAsync()
+{
+    var queryResult = await GetDataFromDatabaseAsync();
+    var processedDataTasks = queryResult.Select(data => Task.Run(() => ProcessData(data)));
+    var processedData = await Task.WhenAll(processedDataTasks);
+    return processedData.ToList();
+}
+```
+
+Q) You need to process a large number of records in a batch job. Each record requires a time-consuming calculation. How would async/await improve this process? <br>
+
+Answer:
+```
+public async Task ProcessRecordsAsync(IEnumerable<Record> records)
+{
+    var tasks = records.Select(record => ProcessRecordAsync(record));
+    await Task.WhenAll(tasks);
+}
+
+private async Task ProcessRecordAsync(Record record)
+{
+    // Time-consuming calculations
+    await Task.Delay(1000); // Simulating async work
+    record.Processed = true;
+}
+```
+async/await allows processing multiple records in parallel, significantly speeding up the overall batch job.
+
+Q) You have a web application that needs to call multiple web services to gather data for a dashboard. How would you use async/await to optimize this process? <br>
+
+```
+public async Task<DashboardData> GetDashboardDataAsync()
+{
+    var service1Data = GetService1DataAsync();
+    var service2Data = GetService2DataAsync();
+    var service3Data = GetService3DataAsync();
+
+    await Task.WhenAll(service1Data, service2Data, service3Data);
+
+    return new DashboardData
+    {
+        Service1Data = await service1Data,
+        Service2Data = await service2Data,
+        Service3Data = await service3Data
+    };
+}
+```
+Using async/await allows each service call to run concurrently, reducing the overall time to gather all the necessary data.
