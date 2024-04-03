@@ -80,3 +80,66 @@ module.exports = async function (context, myBlob) {
 6. Integrate other services into the workflow, such as calling external APIs, sending emails, or interacting with databases.
 
 7. Monitor and manage the execution of both Azure Functions and Logic Apps through the Azure portal, Application Insights, or third-party tools.
+
+
+***
+## Azure App Service:
+Q) What is Azure Web App Service, and how is it different from other cloud-based web application hosting services? </b>
+Answer: Azure Web App Service is a fully managed platform for building, deploying, and scaling web applications. It supports various programming languages and frameworks and integrates with other Azure services. Key differences from other cloud-based hosting services include: </b>
+1. Seamless integration with the Azure ecosystem.
+1. Built-in autoscaling and load balancing.
+1. Support for custom domains and SSL certificates.
+1. Continuous deployment options through Git, FTP, or CI/CD pipelines.
+1. Advanced diagnostics and monitoring capabilities.
+1. Easy authentication and authorization setup using Azure Active Directory.
+1. Serverless computing option with Azure Functions.
+
+Q) Can you explain the differences between Azure Web Apps, Azure Cloud Services, and Azure Virtual Machines?
+Answer:These services differ in deployment models, scalability, and management </b>
+**Azure Web Apps:** Provides platform-as-a-service (PaaS) for web applications. It offers easy deployment, automatic scaling, and managed infrastructure. Ideal for developers focusing on application code without worrying about underlying infrastructure.
+**Azure Cloud Services:** Also provides PaaS but with more control over the environment.
+**Azure Virtual Machines: **Offers infrastructure-as-a-service (IaaS) and allows full control over the virtual machine environment.
+
+Q) What deployment options are available for Azure Web App Service </b>
+Answer: 
+You can deploy web apps using Git, FTP, or CI/CD pipelines (e.g., Azure DevOps, GitHub Actions). Choose the method that suits your workflow.</b>
+
+Q) How do you configure custom domains and SSL certificates in Azure Web App Service? </b>
+Answer: You can configure custom domains by adding DNS records and binding them to your web app. For SSL certificates, use Azure Key Vault or purchase them from a certificate authority.</b>
+
+
+
+***
+##Server Less
+
+Q) What is the purpose of Azure Functions, and what are its use cases in modern application architectures? </b>
+Answer: Azure Functions, a serverless computing service, empowers developers to build and deploy event-driven, scalable applications without managing infrastructure. [Use cases include microservices, event-driven processing, integration, background tasks, and cost optimization](https://interviewprep.org/azure-functions-interview-questions/)[1](https://interviewprep.org/azure-functions-interview-questions/). </b>
+
+Q) How do Azure Functions fit into the broader serverless computing landscape, and how do they compare to similar offerings from other cloud providers?</b>
+Answer: Azure Functions contribute to serverless computing by enabling event-driven applications without infrastructure management. They offer seamless integration with other Azure services. [Compare them to similar offerings from other providers like AWS Lambda or Google Cloud Functions](https://interviewprep.org/azure-functions-interview-questions/)[1](https://interviewprep.org/azure-functions-interview-questions/).</b>
+
+Q) Explain durable functions and their benefits.</b>
+Answer: Durable Functions allow complex workflows and stateful orchestration. They manage function state, retries, and fan-out/fan-in patterns. [Benefits include reliability and coordination](https://interviewprep.org/azure-functions-interview-questions/)[1](https://interviewprep.org/azure-functions-interview-questions/).</b>
+Q) What are function triggers and bindings in Azure Functions? </b>
+Answer:
+Triggers: Events that initiate function execution (e.g., HTTP requests, timers, database changes).
+Bindings: Connectors that link functions to external resources (e.g., queues, databases, storage). [They simplify data input/output](https://interviewprep.org/azure-functions-interview-questions/)[1](https://interviewprep.org/azure-functions-interview-questions/). </b>
+
+Q) What are the key differences between consumption plan and premium plan for Azure Functions? </br>
+Answer:
+Consumption Plan: Scales automatically, ideal for sporadic workloads.
+[Premium Plan: Provides dedicated resources, better suited for consistent high loads](https://interviewprep.org/azure-functions-interview-questions/)[1](https://interviewprep.org/azure-functions-interview-questions/).</br>
+
+Q) How do you handle long-running processes in Azure Functions?</b>
+Answer: Use Durable Functions or Durable Entities for stateful orchestration. [These allow you to break down long-running processes into smaller steps](https://interviewprep.org/azure-functions-interview-questions/)[1](https://interviewprep.org/azure-functions-interview-questions/). </b>
+
+Q) What are the limitations of Azure Functions? </b>
+Answer: Consider cold start latency, execution duration limits, and resource constraints. [Be aware of these when designing solutions](https://interviewprep.org/azure-functions-interview-questions/)[1](https://interviewprep.org/azure-functions-interview-questions/). </b>
+
+Q) How can you optimize Azure Functions for cost efficiency? </b>
+Answer: Opt for the Consumption Plan for sporadic workloads. Use auto-scaling and set appropriate timeout values. [Leverage shared resources where possible](https://interviewprep.org/azure-functions-interview-questions/)[1](https://interviewprep.org/azure-functions-interview-questions/). </b>
+
+Q)Describe the retry and error handling mechanisms in Azure Functions. </b>
+Answer: Azure Functions automatically retries transient errors. [You can configure retry policies and handle exceptions using try-catch blocks or custom error handling logic](https://interviewprep.org/azure-functions-interview-questions/)[1](https://interviewprep.org/azure-functions-interview-questions/). </b>
+
+
