@@ -110,7 +110,7 @@ Answer: You can configure custom domains by adding DNS records and binding them 
 
 
 ***
-##Server Less
+## Server Less
 
 Q) What is the purpose of Azure Functions, and what are its use cases in modern application architectures? </b>
 Answer: Azure Functions, a serverless computing service, empowers developers to build and deploy event-driven, scalable applications without managing infrastructure. [Use cases include microservices, event-driven processing, integration, background tasks, and cost optimization](https://interviewprep.org/azure-functions-interview-questions/)[1](https://interviewprep.org/azure-functions-interview-questions/). </b>
